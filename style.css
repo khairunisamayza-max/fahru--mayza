@@ -1,0 +1,218 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff9ecf,#ffd6ea);
+    overflow:hidden;
+    height:100vh;
+}
+
+/* LOVE FLOAT */
+.love-bg span{
+    position:absolute;
+    font-size:35px;
+    animation:loveMove 10s linear infinite;
+    opacity:0.6;
+}
+
+.love-bg span:nth-child(1){
+    left:10%;
+    animation-delay:0s;
+}
+
+.love-bg span:nth-child(2){
+    left:30%;
+    animation-delay:2s;
+}
+
+.love-bg span:nth-child(3){
+    left:50%;
+    animation-delay:4s;
+}
+
+.love-bg span:nth-child(4){
+    left:70%;
+    animation-delay:6s;
+}
+
+.love-bg span:nth-child(5){
+    left:90%;
+    animation-delay:8s;
+}
+
+@keyframes loveMove{
+    from{
+        transform:translateY(100vh);
+    }
+
+    to{
+        transform:translateY(-100px);
+    }
+}
+
+/* HOME */
+.home-screen{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    width:420px;
+    background:rgba(255,255,255,0.9);
+    padding:40px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.card h1{
+    color:#ff4d9d;
+    margin-bottom:20px;
+}
+
+.card p{
+    color:#555;
+    line-height:1.8;
+}
+
+.love-animation{
+    margin:25px 0;
+    font-size:24px;
+    animation:gerak 1s infinite alternate;
+}
+
+@keyframes gerak{
+    from{
+        transform:translateX(-10px);
+    }
+
+    to{
+        transform:translateX(10px);
+    }
+}
+
+.card button{
+    background:#ff4d9d;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.card button:hover{
+    transform:scale(1.1);
+}
+
+/* GAME */
+.game-container{
+    display:none;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.score-box{
+    position:absolute;
+    top:20px;
+    left:20px;
+    background:white;
+    padding:15px 20px;
+    border-radius:20px;
+    font-size:22px;
+    color:#ff4d9d;
+    font-weight:bold;
+}
+
+.road{
+    width:350px;
+    height:600px;
+    background:#444;
+    border:8px solid white;
+    border-radius:25px;
+    position:relative;
+    overflow:hidden;
+}
+
+.line{
+    position:absolute;
+    width:10px;
+    height:100px;
+    background:white;
+    left:170px;
+}
+
+.player-car,
+.enemy-car{
+    width:60px;
+    height:90px;
+    position:absolute;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:45px;
+}
+
+.player-car{
+    bottom:20px;
+    left:145px;
+}
+
+.enemy-car{
+    top:-120px;
+}
+
+.finish{
+    position:absolute;
+    top:20px;
+    width:100%;
+    text-align:center;
+    color:white;
+    font-weight:bold;
+}
+
+/* POPUP */
+.popup{
+    display:none;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:35px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.popup h1{
+    color:#ff4d9d;
+    margin-bottom:15px;
+}
+
+.popup p{
+    margin:15px 0;
+}
+
+.popup button{
+    background:#ff4d9d;
+    color:white;
+    border:none;
+    padding:12px 22px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.win-love{
+    font-size:40px;
+    margin:20px 0;
+}

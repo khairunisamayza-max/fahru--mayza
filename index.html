@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Fahru & Mayza Racing Love 💖</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOVE BACKGROUND -->
+    <div class="love-bg">
+        <span>💖</span>
+        <span>💕</span>
+        <span>💘</span>
+        <span>💞</span>
+        <span>❤️</span>
+    </div>
+
+    <!-- HOME SCREEN -->
+    <div class="home-screen" id="homeScreen">
+
+        <div class="card">
+
+            <h1>💖 Fahru & Mayza 💖</h1>
+
+            <p>
+                Fahru sedang mengejar cinta Mayza ❤️<br>
+                Bantu Fahru menghindari rintangan<br>
+                agar bisa bertemu Mayza!
+            </p>
+
+            <div class="love-animation">
+                Fahru 💕 Mayza
+            </div>
+
+            <button onclick="startGame()">
+                Mulai Game 🚗
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- GAME -->
+    <div class="game-container" id="gameContainer">
+
+        <div class="score-box">
+            ❤️ Skor:
+            <span id="score">0</span>
+        </div>
+
+        <div class="road">
+
+            <div class="line" style="top:0"></div>
+            <div class="line" style="top:150px"></div>
+            <div class="line" style="top:300px"></div>
+            <div class="line" style="top:450px"></div>
+
+            <!-- Mobil Fahru -->
+            <div class="player-car" id="player">
+                🚗
+            </div>
+
+            <!-- Mobil Musuh -->
+            <div class="enemy-car" id="enemy">
+                🚙
+            </div>
+
+            <div class="finish">
+                💖 MAYZA MENUNGGU 💖
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- GAME OVER -->
+    <div class="popup" id="gameOver">
+
+        <h1>💔 Game Over</h1>
+
+        <p>
+            Yahh... Fahru gagal mengejar Mayza 😭
+        </p>
+
+        <button onclick="restartGame()">
+            Main Lagi
+        </button>
+
+    </div>
+
+    <!-- WIN -->
+    <div class="popup" id="winScreen">
+
+        <h1>💖 YEAYYY 💖</h1>
+
+        <h2>
+            Fahru berhasil bertemu Mayza ❤️
+        </h2>
+
+        <p>
+            Cinta mereka akhirnya bersatu 😍
+        </p>
+
+        <div class="win-love">
+            🚗💕👩
+        </div>
+
+        <button onclick="restartGame()">
+            Main Lagi ✨
+        </button>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

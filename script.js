@@ -25,14 +25,11 @@ let enemyX = 145;
 let score = 0;
 let gameRunning = false;
 
-// MULAI GAME
+// START GAME
 function startGame(){
 
-    homeScreen.style.display =
-    "none";
-
-    gameContainer.style.display =
-    "flex";
+    homeScreen.style.display = "none";
+    gameContainer.style.display = "flex";
 
     gameRunning = true;
 
@@ -45,46 +42,59 @@ function startGame(){
     gameLoop();
 }
 
-// GERAK MOBIL
-document.addEventListener(
-"keydown",
-function(e){
+// KEYBOARD PC
+document.addEventListener("keydown", function(e){
 
-if(!gameRunning) return;
+    if(!gameRunning) return;
 
-// KIRI
-if(
-e.key === "ArrowLeft" ||
-e.key === "a"
-){
+    if(e.key === "ArrowLeft" || e.key === "a"){
+        moveLeft();
+    }
+
+    if(e.key === "ArrowRight" || e.key === "d"){
+        moveRight();
+    }
+});
+
+// TOUCH HP (SWIPE)
+let startX = 0;
+
+document.addEventListener("touchstart", function(e){
+    startX = e.touches[0].clientX;
+});
+
+document.addEventListener("touchend", function(e){
+
+    let endX = e.changedTouches[0].clientX;
+
+    if(startX - endX > 50){
+        moveLeft();
+    }
+
+    if(endX - startX > 50){
+        moveRight();
+    }
+});
+
+// GERAK
+function moveLeft(){
     if(playerX > 45){
         playerX -= 100;
     }
+
+    player.style.left = playerX + "px";
 }
 
-// KANAN
-if(
-e.key === "ArrowRight" ||
-e.key === "d"
-){
+function moveRight(){
     if(playerX < 245){
         playerX += 100;
     }
+
+    player.style.left = playerX + "px";
 }
 
-player.style.left =
-playerX + "px";
-
-});
-
-// RANDOM JALUR
 function randomLane(){
-
-    return (
-        Math.floor(
-            Math.random() * 3
-        ) * 100
-    ) + 45;
+    return (Math.floor(Math.random() * 3) * 100) + 45;
 }
 
 // GAME LOOP
@@ -92,41 +102,27 @@ function gameLoop(){
 
     if(!gameRunning) return;
 
-    // GERAK MUSUH
     enemyY += 7;
 
-    enemy.style.top =
-    enemyY + "px";
+    enemy.style.top = enemyY + "px";
+    enemy.style.left = enemyX + "px";
 
-    enemy.style.left =
-    enemyX + "px";
-
-    // DETEKSI TABRAKAN
     let playerRect =
     player.getBoundingClientRect();
 
     let enemyRect =
     enemy.getBoundingClientRect();
 
+    // TABRAKAN
     if(
-        playerRect.left <
-        enemyRect.right &&
-
-        playerRect.right >
-        enemyRect.left &&
-
-        playerRect.top <
-        enemyRect.bottom &&
-
-        playerRect.bottom >
-        enemyRect.top
+        playerRect.left < enemyRect.right &&
+        playerRect.right > enemyRect.left &&
+        playerRect.top < enemyRect.bottom &&
+        playerRect.bottom > enemyRect.top
     ){
 
         gameRunning = false;
-
-        gameOver.style.display =
-        "block";
-
+        gameOver.style.display = "block";
         return;
     }
 
@@ -134,36 +130,23 @@ function gameLoop(){
     if(enemyY > 650){
 
         enemyY = -120;
-
-        enemyX =
-        randomLane();
+        enemyX = randomLane();
 
         score++;
-
-        scoreText.innerHTML =
-        score;
+        scoreText.innerHTML = score;
 
         // MENANG
         if(score >= 15){
 
-            gameRunning =
-            false;
-
-            winScreen.style.display =
-            "block";
-
+            gameRunning = false;
+            winScreen.style.display = "block";
             return;
         }
     }
 
-    requestAnimationFrame(
-        gameLoop
-    );
+    requestAnimationFrame(gameLoop);
 }
 
-// RESTART GAME
 function restartGame(){
-
     location.reload();
-
 }
